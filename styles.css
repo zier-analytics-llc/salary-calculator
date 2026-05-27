@@ -1,0 +1,23 @@
+* {
+    font-family: "VT323";
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#calculate-button {
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+}
+
+#hourly-wage-input {
+    font-size: 2rem;
+}
+
+#hours-a-day-input {
+    font-size: 2rem;
+}

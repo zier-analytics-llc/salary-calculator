@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>salary calculator</title>
+    <link rel="stylesheet" href="styles.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header><h1>this is a salary calculator. i made it with html and css</h1></header>
+    <main>
+        <div>
+            <input id="hourly-wage-input" type="number" step="10" max="1000" placeholder="hourly-wage" required>
+        </div>
+        <div >
+            <input id="hours-a-day-input" type="number" step="1" max="12" placeholder="hours-a-day">
+        </div>
+        <div><button id="calculate-button" type="button">calculate</button></div>
+        <div id="salary-display"><p></p></div>
+    </main>
+    <footer><p>copyright2026</p></footer>
+    <script>
+        //define variables
+        let salary = 0
+        let hourly_wage = document.getElementById("hourly-wage-input")
+        let hours_a_day = document.getElementById("hours-a-day-input")
+        let salary_display_container = document.getElementById("salary-display")
+        let calculate_button = document.getElementById("calculate-button")
+
+        //calculate salary
+        function calculate_salary () {
+            let salary=parseFloat(hourly_wage.value)*parseFloat(hours_a_day.value)*230
+            if(isNaN(salary)) {
+                return salary = 0
+            } else {
+                return salary
+            }
+            
+        }
+
+        //display salary
+        function display_salary () {
+            salary_display_container.innerHTML = `your yearly salary is $${calculate_salary()} based on a 230-day work-year`
+        }
+
+        //event listeners
+        calculate_button.addEventListener('click', display_salary)
+    </script>
+</body>
+</html>
